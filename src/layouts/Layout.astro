@@ -1,0 +1,10 @@
+---
+import '../styles/main.css'
+import { profile } from '../data/profile'
+---
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="/favicon.svg"/>
+<title>{profile.name} · 个人主页</title><meta name="description" content={profile.intro}/>
+</head><body><slot /></body></html>

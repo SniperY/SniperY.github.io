@@ -1,0 +1,9 @@
+---
+import { profile } from '../data/profile'
+---
+<footer class="flex items-center justify-between">
+<div>© {profile.name}</div>
+{profile.github && <a href={'https://github.com/'+profile.github}>GitHub ↗</a>}
+{profile.email && <a href={'mailto:'+profile.email}>Email ↗</a>}
+<a href="#home">回到顶部 ↑</a>
+</footer>

@@ -1,0 +1,13 @@
+---
+import { profile } from '../data/profile'
+import { landscape } from './Landscape'
+---
+<section class="hero">
+<div class="copy">
+<p class="eyebrow"><i></i> HI, I'M SNIPER</p>
+<h1>{profile.name}<span>.</span></h1>
+<p class="intro">{profile.intro}</p>
+<div class="actions"><a href="#projects" class="primary">浏览项目 <b>↓</b></a><a href="#about">关于我 <b>↗</b></a></div>
+</div>
+<div class="art" set:html={landscape()} />
+</section>

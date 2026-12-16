@@ -1,0 +1,8 @@
+---
+import { experience } from '../data/experience'
+---
+<section id="about">
+<h2>关于我 <small>About me</small></h2>
+<p>我喜欢从身边的小问题出发，做些自己也会用的东西。最近在研究怎样把行业知识整理成 AI 能读懂、也方便人核对的资料。</p>
+{experience.map(([type,org,role])=>(<div class="row"><span>{type}</span><strong>{org}</strong><div>{role}</div></div>))}
+</section>
