@@ -34,3 +34,18 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@v4
+
+      - name: Verify public homepage
+        env:
+          PAGE_URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if curl -fsSL --max-time 20 -w 'HTTP %{http_code} %{url_effective}\n' "$PAGE_URL" -o "$RUNNER_TEMP/home.html" &&
+              grep -q 'Zhaotong Yang' "$RUNNER_TEMP/home.html" &&
+              grep -q 'id="projects"' "$RUNNER_TEMP/home.html"; then
+              echo "Verified homepage and project section"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
